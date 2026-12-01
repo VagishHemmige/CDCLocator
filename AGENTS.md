@@ -203,7 +203,9 @@ unsetting them in the shell is not enough: a user or site `.Renviron` or
 process without those files. Before loading the package, check that
 `nzchar(Sys.getenv(c("CDC_LOCATOR_CLIENT_ID", "CDC_LOCATOR_CLIENT_TOKEN",
 "CDC_LOCATOR_LIVE_TESTS")))` is all `FALSE`. Check presence only; never print
-the values.
+the values. Child processes that `devtools::check()` and other callr-based
+tools start inherit the empty startup settings that `--vanilla` leaves, so
+they skip the user's startup files too.
 
 ```r
 devtools::load_all()                                # load the package
