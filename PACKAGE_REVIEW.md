@@ -4,11 +4,12 @@ Use this protocol when the maintainer commissions a whole-package
 review. Read
 [AGENTS.md](https://vagishhemmige.github.io/CDCLocator/AGENTS.md) and
 [REVIEWING.md](https://vagishhemmige.github.io/CDCLocator/REVIEWING.md)
-at the reviewed revision. The latter governs individual PRs and defines
-evidence categories and reporting standards. The purpose here is to
-establish whether researchers can construct reproducible searches,
-identify the unit of observation, and interpret service distribution and
-geographic access within the limits of the directory.
+at the reviewed revision. REVIEWING.md defines evidence categories and
+reporting standards, and PR_REVIEW.md governs individual PRs. The
+purpose here is to establish whether researchers can construct
+reproducible searches, identify the unit of observation, and interpret
+service distribution and geographic access within the limits of the
+directory.
 
 ## 1. Establish scope and independent perspectives
 
