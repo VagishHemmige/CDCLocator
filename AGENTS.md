@@ -196,16 +196,41 @@ isolated clone, in a fresh R process with `CDC_LOCATOR_CLIENT_ID`,
 "Credentials and execution boundaries"). Credentials usually live in the
 user's `.Renviron`, where `cdc_locator_set_credentials()` puts them, so
 unsetting them in the shell is not enough: a user or site `.Renviron` or
-`.Rprofile` can set them again. Skip the startup files with
-`Rscript --vanilla -e "code"`, or for multiline code on Windows (where
-`Rscript -e` can crash) a temporary `.R` file run with
-`Rscript --vanilla path/to/file.R`. An R REPL tool must also start a fresh
-process without those files. Before loading the package, check that
-`nzchar(Sys.getenv(c("CDC_LOCATOR_CLIENT_ID", "CDC_LOCATOR_CLIENT_TOKEN",
-"CDC_LOCATOR_LIVE_TESTS")))` is all `FALSE`. Check presence only; never print
-the values. Child processes that `devtools::check()` and other callr-based
-tools start inherit the empty startup settings that `--vanilla` leaves, so
-they skip the user's startup files too.
+`.Rprofile` can set them again, in R itself and in the child R processes
+that tools such as `devtools::check()` start through callr. `--vanilla` skips
+those files only for its own process. On Windows it leaves `R_ENVIRON_USER`
+unset, and callr then copies the user's `.Renviron` into every child
+(observed on the maintainer's machine on 2026-12-01). So before starting R,
+point the four startup-file variables at an empty file, then run R with
+`--vanilla`. In PowerShell:
+
+```powershell
+$empty = (New-TemporaryFile).FullName
+$env:R_ENVIRON = $empty; $env:R_ENVIRON_USER = $empty
+$env:R_PROFILE = $empty; $env:R_PROFILE_USER = $empty
+Rscript --vanilla path/to/file.R
+```
+
+In a POSIX shell:
+
+```sh
+empty=$(mktemp)
+export R_ENVIRON="$empty" R_ENVIRON_USER="$empty"
+export R_PROFILE="$empty" R_PROFILE_USER="$empty"
+Rscript --vanilla path/to/file.R
+```
+
+Use a `.R` file for multiline code, since `Rscript -e` can crash on Windows.
+An R REPL tool must also start a fresh process with these settings. Before
+loading the package, check that neither R nor a child process sees the
+variables. Check presence only; never print the values:
+
+```r
+x <- c("CDC_LOCATOR_CLIENT_ID", "CDC_LOCATOR_CLIENT_TOKEN",
+       "CDC_LOCATOR_LIVE_TESTS")
+nzchar(Sys.getenv(x))                                 # all FALSE
+callr::r(function(x) nzchar(Sys.getenv(x)), list(x)) # all FALSE
+```
 
 ```r
 devtools::load_all()                                # load the package
