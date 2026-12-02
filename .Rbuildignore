@@ -12,3 +12,5 @@
 ^PACKAGE_REVIEW\.md$
 ^PR_REVIEW\.md$
 ^ISSUE_REVIEW\.md$
+^vignettes/.*\.Rmd\.orig$
+^tools$

@@ -7,21 +7,22 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
+<!-- vignettes/CDCLocator.Rmd is generated from vignettes/CDCLocator.Rmd.orig
+by tools/precompute-articles.R. Edit the .orig file. -->
+
 ```{r, include = FALSE}
-# Code runs only when the article is built with credentials and
-# CDC_LOCATOR_LIVE_TESTS=true, so building the package never calls the API.
-live <- identical(Sys.getenv("CDC_LOCATOR_LIVE_TESTS"), "true") &&
-  nzchar(Sys.getenv("CDC_LOCATOR_CLIENT_ID")) &&
-  nzchar(Sys.getenv("CDC_LOCATOR_CLIENT_TOKEN"))
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = live)
+# Knitted only by tools/precompute-articles.R, with credentials, so the
+# results are written into vignettes/CDCLocator.Rmd. Any error stops the knit.
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", error = FALSE)
 ```
 
 This article walks through a first search: setting up credentials, finding
 providers near a ZIP code, turning the results into a table, and starting from
 a place instead of a ZIP code. Each step links to a longer article.
 
-The code here needs a connection to the HIV.gov Locator API. If this copy of
-the article was built without one, you see the code but not its output.
+The results shown here came from the HIV.gov Locator API on
+`r format(Sys.Date(), "%Y-%m-%d")`. Listings change, so the same search today
+may find different providers.
 
 ## What the package does
 

@@ -6,9 +6,10 @@
 # releases and manual runs. Deploying needs GitHub Pages turned on for the
 # gh-pages branch (Settings -> Pages).
 #
-# The site build makes no API calls and needs no secrets. If an article or
-# README example ever calls the Locator API, guard it so the build still
-# works without credentials.
+# The site build makes no API calls and needs no secrets. Articles and README
+# examples that show API results are precomputed on the maintainer's machine
+# with tools/precompute-articles.R; any other code that calls the Locator API
+# must be guarded so the build still works without credentials.
 on:
   push:
     branches: [main, master]

@@ -55,9 +55,14 @@ state, or point, and returns tibbles.
 - `R/enums.R`: the valid `services` values and their validator.
 - `R/utils.R`: small internal helpers, including the argument checks.
 - `vignettes/`: the user guide: getting started, credentials and networks,
-  services and searching, working with results, and troubleshooting. Their
-  code runs only when built with credentials and `CDC_LOCATOR_LIVE_TESTS=true`.
-  Update them, and `README.Rmd`, when behavior or error messages change.
+  services and searching, working with results, and troubleshooting. Getting
+  started, services and searching, and working with results show live
+  results: edit `vignettes/<name>.Rmd.orig`, never the generated `.Rmd`. The
+  maintainer rebuilds those `.Rmd` files and `README.md` with
+  `tools/precompute-articles.R`, which needs credentials. The other two
+  articles' code runs only when built with credentials and
+  `CDC_LOCATOR_LIVE_TESTS=true`. Update the articles, and `README.Rmd`, when
+  behavior or error messages change.
 
 These paths describe the current layout; update them when files move. Read
 the relevant source and documentation before advising on or changing it.

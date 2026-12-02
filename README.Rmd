@@ -2,13 +2,16 @@
 output: github_document
 ---
 
-<!-- README.md is generated from README.Rmd. Please edit that file -->
+<!-- README.md is generated from README.Rmd by tools/precompute-articles.R.
+Please edit README.Rmd. -->
 
 ```{r, include = FALSE}
+# The examples call the HIV.gov Locator API, so README.md is rebuilt only by
+# tools/precompute-articles.R, with credentials. Any error stops the build.
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
-  eval = FALSE
+  error = FALSE
 )
 ```
 
@@ -40,7 +43,7 @@ development, and the API's behavior described here was observed in November
 Install the development version from GitHub, building the guides so you can
 open them in R with `vignette()`:
 
-```{r}
+```{r, eval = FALSE}
 # install.packages("remotes")
 remotes::install_github(
   "VagishHemmige/CDCLocator",
@@ -63,7 +66,7 @@ Once you have them, save them in your `.Renviron` file so R finds them each
 time it starts. The package can do this for you: it asks first, names the
 file, and writes only after you say yes.
 
-```{r}
+```{r, eval = FALSE}
 CDCLocator::cdc_locator_set_credentials(
   client_id = "your-client-id",
   client_token = "your-client-token",
@@ -85,6 +88,10 @@ has more detail, including how a project's own `.Renviron` affects this and
 what to do on a shared or cloud computer.
 
 ## Example
+
+The output below came from the HIV.gov Locator API on
+`r format(Sys.Date(), "%Y-%m-%d")`. Listings change, so the same search today
+may find different providers.
 
 Find every kind of service within 5 miles of a ZIP code:
 

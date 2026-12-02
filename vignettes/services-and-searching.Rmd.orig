@@ -7,13 +7,15 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
+<!-- vignettes/services-and-searching.Rmd is generated from
+vignettes/services-and-searching.Rmd.orig by tools/precompute-articles.R.
+Edit the .orig file. -->
+
 ```{r, include = FALSE}
-# Code runs only when the article is built with credentials and
-# CDC_LOCATOR_LIVE_TESTS=true, so building the package never calls the API.
-live <- identical(Sys.getenv("CDC_LOCATOR_LIVE_TESTS"), "true") &&
-  nzchar(Sys.getenv("CDC_LOCATOR_CLIENT_ID")) &&
-  nzchar(Sys.getenv("CDC_LOCATOR_CLIENT_TOKEN"))
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = live)
+# Knitted only by tools/precompute-articles.R, with credentials, so the
+# results are written into vignettes/services-and-searching.Rmd. Any error
+# stops the knit.
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", error = FALSE)
 ```
 
 ```{r setup}
@@ -23,6 +25,10 @@ library(CDCLocator)
 This article explains what `cdc_providers()` can search for and how a search
 works: the 14 services, the radius, how services combine, and why a search
 can take several requests.
+
+The results shown here came from the HIV.gov Locator API on
+`r format(Sys.Date(), "%Y-%m-%d")`. Listings change, so the same search today
+may find different providers.
 
 ## The search
 
